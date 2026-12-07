@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vokus – Finde dein Modell (Pflegende)</title>
+<style>
+:root{--o:#F26B1D;--o2:#d85a10;--ink:#14213d;--mut:#5b6678;--bg:#fff;--soft:#fff4ec;--line:#e6e9ef;--ok:#1f9d55}
+@media (prefers-color-scheme:dark){:root{--ink:#f3f5f9;--mut:#a9b2c3;--bg:#10151f;--soft:#1d2230;--line:#2b3244}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{line-height:1.2;margin:0}
+button,input,select{font:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:20px 18px 48px}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.5px}.brand b{color:var(--o)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 22px}
+.bar i{display:block;height:100%;background:var(--o);width:0;transition:width .3s}
+.hint{font-size:14px;color:var(--mut)}
+.q{font-size:26px;font-weight:800;margin:6px 0 16px}
+.sub{color:var(--o);font-weight:700;margin:10px 0 18px}
+.opt{display:block;width:100%;text-align:left;padding:16px 18px;margin:0 0 10px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+.opt:hover,.opt:focus-visible{border-color:var(--o);outline:none}
+.opt.sel{border-color:var(--o);background:var(--soft)}
+.cta{display:block;width:100%;padding:16px;border:0;border-radius:14px;background:var(--o);color:#fff;font-weight:800;font-size:17px;cursor:pointer;margin-top:12px}
+.cta:hover{background:var(--o2)}.cta:disabled{opacity:.5;cursor:not-allowed}
+.link{background:none;border:0;color:var(--mut);cursor:pointer;text-decoration:underline;padding:8px 0}
+label.f{display:block;font-weight:600;margin:12px 0 4px;font-size:14px}
+.in{width:100%;padding:14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.in:focus{border-color:var(--o);outline:none}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px;font-size:14px}
+.err{color:#d12c2c;font-size:14px;margin:6px 0 0;min-height:18px}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
+.big{font-size:56px;text-align:center;margin:10px 0}
+</style>
+<div id="funnel"></div>
+</div>
+
+<div class="wrap" id="start-extra" hidden>
+<style>
+.sec{margin-top:34px}.sec h2{font-size:22px;margin-bottom:6px}
+.grid{display:grid;gap:10px;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.card h3{font-size:16px;margin-bottom:2px}.card p{margin:0;color:var(--mut);font-size:14px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0}
+.steps li{counter-increment:s;display:flex;gap:12px;margin-bottom:12px}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--o);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.steps b{display:block}.steps span{color:var(--mut);font-size:14px}
+.rate{text-align:center;background:var(--soft);border-radius:14px;padding:16px;margin-top:26px;font-weight:700}
+</style>
+<div class="sec" style="margin-top:6px"><h2>Mensch im Mittelpunkt.</h2>
+<p class="hint" style="font-size:15px">Vokus ist eine Schweizer Personalvermittlung, die sich zu 100 % auf Pflege und Gesundheit konzentriert. Ob Notfallpool, temporäre Einsätze, Festanstellung oder Kaderstelle: Du entscheidest, was zu deinem Leben passt, und kannst später wechseln.</p>
+<button class="cta" data-go="1">Jetzt Modell finden</button></div>
+<div class="sec"><h2>Das bietet dir Vokus:</h2><p class="hint">Alles unter einem Dach. Du entscheidest, wie du arbeitest.</p>
+<div class="grid">
+<div class="card"><h3>Notfallpool</h3><p>Du sagst, wann du Zeit hast, und übernimmst einzelne Dienste.</p></div>
+<div class="card"><h3>Temporär</h3><p>Einige Wochen oder Monate im gleichen Betrieb und dabei viele Betriebe kennenlernen.</p></div>
+<div class="card"><h3>Festanstellung</h3><p>Wir suchen mit dir eine feste Stelle, die zu dir passt. Garantiert ist sie nicht, aber wir bleiben dran.</p></div>
+<div class="card"><h3>Kaderstellen</h3><p>Stationsleitung, Pflegedienstleitung und weitere Führungsrollen.</p></div>
+<div class="card"><h3>3 Lohnläufe pro Woche</h3><p>Im Notfallpool musst du nicht bis Ende Monat auf deinen Lohn warten.</p></div>
+<div class="card"><h3>Vokus24 auf dem Handy</h3><p>Verfügbarkeit eintragen, Einsätze sehen, Stunden digital erfassen.</p></div>
+<div class="card"><h3>Über 400 Einrichtungen</h3><p>Spitäler, Heime, Spitex, Psychiatrien und mehr in 16 Kantonen.</p></div>
+<div class="card"><h3>Erreichbar an 365 Tagen</h3><p>Auch am Wochenende und an Feiertagen.</p></div>
+<div class="card"><h3>Wechseln und kombinieren</h3><p>Pool, temporär und fest lassen sich kombinieren. Und du kannst später wechseln.</p></div>
+</div></div>
+<div class="sec"><p class="hint" style="font-size:15px">Wir wollen die Freude zurück in den Pflegeberuf bringen. Darum stellen wir die Menschen in den Fokus: Pflegende, die wissen, was sie wollen, und Betriebe, die auf sie angewiesen sind.</p></div>
+<div class="sec"><h2>So läuft es ab</h2>
+<ol class="steps">
+<li><div><b>Fragen beantworten</b><span>Dauert etwa eine Minute</span></div></li>
+<li><div><b>Wir melden uns.</b><span>Jemand aus unserem Team nimmt Kontakt mit dir auf</span></div></li>
+<li><div><b>Persönliches Gespräch</b><span>Wir lernen dich kennen und klären, was du suchst. Unterlagen einreichen.</span></div></li>
+<li><div><b>Passende Vorschläge</b><span>Einsätze oder Stellen, die zu dir passen</span></div></li>
+<li><div><b>Los geht's!</b><span>Im Notfallpool nimmst du Einsätze direkt in Vokus24 an</span></div></li>
+</ol></div>
+<div class="sec"><h2>Unsere Standorte</h2><p class="hint" style="font-size:15px">Zürich, Basel, Bern. Von hier aus vermitteln wir Pflegende an über 400 Gesundheitseinrichtungen in 16 Kantonen.</p></div>
+<div class="rate">⭐ 4.4 von über 150 Google-Bewertungen</div>
+<div class="sec"><h2>Finde deinen Traumjob</h2><p class="hint" style="font-size:15px">Notfallpool, temporär, fest oder Kader: Erzähl uns kurz, was du suchst. Wir melden uns bei dir.</p>
+<button class="cta" data-go="1">Jetzt Modell finden</button></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var steps=["start","ausbildung","erfahrung","ziele","kontakt","upload","danke"];
+var data={ausbildung:"",erfahrung:"",ziele:[],name:"",email:"",tel:"",zeit:"",datenschutz:false,cv:""};
+var cur=0, db=null, uid=null, dbTried=false;
+var utm=(function(){try{var p=new URLSearchParams(location.search);return{s:p.get("utm_source")||"",m:p.get("utm_medium")||"",c:p.get("utm_campaign")||""}}catch(e){return{s:"",m:"",c:""}}})();
+
+function el(t,a,k){var e=document.createElement(t);if(a)for(var x in a){if(x==="text")e.textContent=a[x];else if(x==="class")e.className=a[x];else e.setAttribute(x,a[x])}(k||[]).forEach(function(c){e.appendChild(c)});return e}
+function top(){var p=Math.round(cur/(steps.length-1)*100);var w=el("div",{class:"top"},[el("div",{class:"brand"},[document.createTextNode("vokus"),el("b",{text:" ·"})]),el("div",{class:"hint",text:cur>0&&cur<5?"Frage "+Math.min(cur,3)+" von 3":""})]);var b=el("div",{class:"bar"},[el("i")]);b.firstChild.style.width=p+"%";return [w,b]}
+function mount(nodes){var f=$("funnel");f.textContent="";nodes.forEach(function(n){f.appendChild(n)});window.scrollTo(0,0)}
+function go(i){cur=i;render()}
+
+function render(){
+ var n=top();
+ $("start-extra").hidden=(cur!==0);
+ if(cur===0){
+  n.push(el("div",{class:"hint",text:"Ohne Motivationsschreiben. Tippe unten auf deine Antwort 👇"}));
+  n.push(el("h1",{class:"q",text:"Pflege, aber zu deinen Bedingungen?"}));
+  n.push(el("div",{class:"sub",text:"Notfallpool, temporär oder fest: Finde in 1 Minute, was zu dir passt."}));
+  ["Ich bin aktiv auf der Suche","Ich bin offen für neue Angebote"].forEach(function(t){var b=el("button",{class:"opt",text:t});b.onclick=function(){go(1)};n.push(b)});
+ }
+ if(cur===1){n.push(el("h1",{class:"q",text:"Welche Ausbildung hast du?"}));["AGS / Pflegehelfer/in SRK","FaGe / FaBe","HF / FH","Kader / Leitung"].forEach(function(t){var b=el("button",{class:"opt",text:t});b.onclick=function(){data.ausbildung=t;go(2)};n.push(b)})}
+ if(cur===2){n.push(el("h1",{class:"q",text:"Wie lange arbeitest du schon in der Pflege?"}));["0.5 - 1 Jahr","1-3 Jahre","3-5 Jahre","über 5 Jahre"].forEach(function(t){var b=el("button",{class:"opt",text:t});b.onclick=function(){data.erfahrung=t;go(3)};n.push(b)})}
+ if(cur===3){
+  n.push(el("h1",{class:"q",text:"Was passt zu dir?"}));n.push(el("div",{class:"hint",text:"Mehrfachauswahl möglich"}));
+  var go3=el("button",{class:"cta",text:"Fortfahren"});go3.disabled=data.ziele.length===0;
+  ["Notfallpool (einzelne Dienste)","Temporär (Wochen bis Monate)","Festanstellung","Kaderstelle","Eine Kombination","Weiss ich noch nicht"].forEach(function(t){
+   var b=el("button",{class:"opt"+(data.ziele.indexOf(t)>-1?" sel":""),text:t});
+   b.onclick=function(){var i=data.ziele.indexOf(t);if(i>-1)data.ziele.splice(i,1);else data.ziele.push(t);b.classList.toggle("sel");go3.disabled=data.ziele.length===0};
+   n.push(b)});
+  go3.onclick=function(){go(4)};n.push(go3);
+ }
+ if(cur===4){
+  n.push(el("div",{class:"sub",text:"Fast geschafft! Wir rufen dich persönlich an – unverbindlich."}));
+  n.push(el("h1",{class:"q",text:"Wie erreichen wir dich am besten?"}));
+  var f1=el("input",{class:"in",type:"text",autocomplete:"name",placeholder:"Dein vollständiger Name"});f1.value=data.name;
+  var f2=el("input",{class:"in",type:"email",autocomplete:"email",placeholder:"Deine E-Mailadresse"});f2.value=data.email;
+  var f3=el("input",{class:"in",type:"tel",autocomplete:"tel",placeholder:"Deine Telefonnummer (z. B. 079 123 45 67)"});f3.value=data.tel;
+  var f4=el("select",{class:"in"});[["","Wann können wir dich kontaktieren? (optional)"],["Morgens (8–11 Uhr)","Morgens (8–11 Uhr)"],["Mittags (11–14 Uhr)","Mittags (11–14 Uhr)"],["Nachmittags (14–17 Uhr)","Nachmittags (14–17 Uhr)"],["Abends (17–19 Uhr)","Abends (17–19 Uhr)"],["Egal, jederzeit","Egal, jederzeit"]].forEach(function(o){var op=el("option",{value:o[0],text:o[1]});if(o[0]===data.zeit)op.selected=true;f4.appendChild(op)});
+  var cb=el("input",{type:"checkbox",id:"dsg"});cb.checked=data.datenschutz;
+  var err=el("div",{class:"err"});
+  var send=el("button",{class:"cta",text:"Anfrage senden"});
+  [["Name",f1],["E-Mail",f2],["Telefon",f3],["Zeitwunsch",f4]].forEach(function(p){n.push(el("label.f".split(".")[0],{class:"f",text:p[0]}));n.push(p[1])});
+  n.push(el("label",{class:"chk"},[cb,el("span",{text:"Ich habe die Datenschutzerklärung gelesen und akzeptiere sie."})]));
+  n.push(err);n.push(send);
+  n.push(el("div",{class:"hint",text:"Deine Daten verwenden wir nur für deine Anfrage."}));
+  send.onclick=function(){
+   data.name=f1.value.trim();data.email=f2.value.trim();data.tel=f3.value.trim();data.zeit=f4.value;data.datenschutz=cb.checked;
+   var digits=data.tel.replace(/\D/g,"");
+   if(data.name.length<3||data.name.indexOf(" ")<0){err.textContent="Bitte gib deinen vollständigen Namen an.";return}
+   if(!/^\S+@\S+\.\S+$/.test(data.email)){err.textContent="Bitte gib eine gültige E-Mailadresse an.";return}
+   if(digits.length<9){err.textContent="Bitte gib deine Telefonnummer an.";return}
+   if(!data.datenschutz){err.textContent="Bitte akzeptiere die Datenschutzerklärung.";return}
+   err.textContent="";send.disabled=true;send.textContent="Wird gesendet …";
+   saveLead().then(function(ok){if(ok){go(5)}else{send.disabled=false;send.textContent="Anfrage senden";err.textContent="Das Senden hat nicht geklappt. Bitte versuche es erneut."}});
+  };
+ }
+ if(cur===5){
+  n.push(el("div",{class:"sub",text:"Letzter Schritt"}));
+  n.push(el("h1",{class:"q",text:"Hast du deinen Lebenslauf zur Hand?"}));
+  n.push(el("p",{text:"Mit Lebenslauf können wir dich schneller vermitteln. Schick ihn uns per E-Mail, wenn du magst. Das ist freiwillig."}));
+  n.push(el("a",{class:"cta",href:"mailto:rouven.kohler@vokus.ch?subject=Lebenslauf",style:"text-align:center;text-decoration:none",text:"Lebenslauf per E-Mail senden"}));
+  n.push(el("div",{class:"hint",text:"rouven.kohler@vokus.ch"}));
+  var w=el("button",{class:"cta",style:"background:var(--bg);color:var(--ink);border:2px solid var(--line)",text:"Später, weiter"});w.onclick=function(){go(6)};n.push(w);
+  n.push(el("div",{class:"hint",text:"Deine Daten verwenden wir nur für deine Anfrage."}));
+ }
+ if(cur===6){
+  n.push(el("div",{class:"big",text:"✅"}));
+  n.push(el("h1",{class:"q",text:"Danke, das war's schon!"}));
+  n.push(el("p",{text:"Wir haben deine Anfrage erhalten. Jemand aus unserem Team meldet sich bei dir und klärt mit dir, welches Modell zu dir passt. Bis bald!"}));
+  n.push(el("a",{class:"cta",href:"https://www.vokus.ch",target:"_blank",rel:"noopener",style:"text-align:center;text-decoration:none",text:"Mehr über Vokus"}));
+ }
+ mount(n);
+}
+
+/* Speichern: Formular-Dienst (Formspree). FORM_ID hier eintragen. */
+var FORM_ID="HIER_FORMSPREE_ID";
+function saveLead(){
+ var rec={name:data.name,email:data.email,telefon:data.tel,zeitwunsch:data.zeit,ausbildung:data.ausbildung,erfahrung:data.erfahrung,modell:data.ziele.join(", "),utm_source:utm.s,utm_medium:utm.m,utm_campaign:utm.c,_subject:"Neue Vokus-Anfrage: "+data.name};
+ return fetch("https://formspree.io/f/"+FORM_ID,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(rec)}).then(function(r){return r.ok}).catch(function(){return false});
+}
+function route(){render()}
+document.addEventListener("click",function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute("data-go")){go(+t.getAttribute("data-go"))}});
+route();
+})();
+</script>
+</body>
+</html>
