@@ -162,7 +162,7 @@ function render(){
 }
 
 /* Speichern: Formular-Dienst (Formspree). FORM_ID hier eintragen. */
-var FORM_ID="maejnyje";
+var FORM_ID="xwlbpkyz";
 function saveLead(){
  var rec={name:data.name,email:data.email,telefon:data.tel,zeitwunsch:data.zeit,ausbildung:data.ausbildung,erfahrung:data.erfahrung,modell:data.ziele.join(", "),utm_source:utm.s,utm_medium:utm.m,utm_campaign:utm.c,_subject:"Neue Vokus-Anfrage: "+data.name};
  return fetch("https://formspree.io/f/"+FORM_ID,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(rec)}).then(function(r){return r.ok}).catch(function(){return false});
