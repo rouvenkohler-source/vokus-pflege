@@ -129,7 +129,7 @@ function render(){
   var err=el("div",{class:"err"});
   var send=el("button",{class:"cta",text:"Anfrage senden"});
   [["Name",f1],["E-Mail",f2],["Telefon",f3],["Zeitwunsch",f4]].forEach(function(p){n.push(el("label.f".split(".")[0],{class:"f",text:p[0]}));n.push(p[1])});
-  n.push(el("label",{class:"chk"},[cb,el("span",{text:"Ich habe die Datenschutzerklärung gelesen und akzeptiere sie."})]));
+  n.push(el("label",{class:"chk"},[cb,el("span",{},[document.createTextNode("Ich habe die "),el("a",{href:"https://www.vokus.ch/datenschutz",target:"_blank",rel:"noopener",text:"Datenschutzerklärung"}),document.createTextNode(" gelesen und akzeptiere sie.")])]));
   n.push(err);n.push(send);
   n.push(el("div",{class:"hint",text:"Deine Daten verwenden wir nur für deine Anfrage."}));
   send.onclick=function(){
