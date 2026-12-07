@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#333;--mut:#6b6b6b;--bg:#fff;--soft:#f8f8f8;--line:#e2e2e2;--coral:#f95643;--orange:#ff9400;--blue:#66ccf2;--green:#1c9e6a;--pink:#ff94b8;--r:8px}
-*{box-sizing:border-box}body{text-align:center}.opt{text-align:center}.logo{margin:0 auto}.top{flex-direction:column;gap:2px}.lead{margin-left:auto;margin-right:auto}.card i{margin:2px auto 14px}.steps{margin-left:auto;margin-right:auto}.steps li{flex-direction:column;align-items:center;gap:8px}.chk{justify-content:center;text-align:left}.in{text-align:center}.shapes{display:flex;justify-content:center;align-items:center;gap:26px}.shapes i{position:static!important;margin:0}.opt{text-align:center!important}.card i{margin:2px auto 14px!important}.cta2{margin-left:auto!important;margin-right:auto!important}.steps{margin:20px auto 0!important;width:100%}.steps li{justify-content:center}
+*{box-sizing:border-box}body{text-align:center}.opt{text-align:center}.logo{margin:0 auto}.embed .logo{display:none}.top{flex-direction:column;gap:2px}.lead{margin-left:auto;margin-right:auto}.card i{margin:2px auto 14px}.steps{margin-left:auto;margin-right:auto}.steps li{flex-direction:column;align-items:center;gap:8px}.chk{justify-content:center;text-align:left}.in{text-align:center}.shapes{display:flex;justify-content:center;align-items:center;gap:26px}.shapes i{position:static!important;margin:0}.opt{text-align:center!important}.card i{margin:2px auto 14px!important}.cta2{margin-left:auto!important;margin-right:auto!important}.steps{margin:20px auto 0!important;width:100%}.steps li{justify-content:center}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font:500 16px/1.55 Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
 h1,h2,h3{line-height:1.2;margin:0;font-weight:300}
@@ -118,7 +118,7 @@ function shapes(){var w=el("div",{class:"shapes"});
  w.appendChild(sh("#1c9e6a",0,0,0,0));w.lastChild.style.cssText="background:#1c9e6a;right:-14px;bottom:-14px;width:44px;height:44px;transform:rotate(45deg)";
  return w}
 function top(){var p=Math.round(cur/(steps.length-1)*100);var w=el("div",{class:"top"},[el("img",{class:"logo",src:"preview.webp",alt:"Vokus"}),el("div",{class:"step",text:cur>0&&cur<5?"Frage "+Math.min(cur,3)+" von 3":""})]);var b=el("div",{class:"bar"},[el("i")]);b.firstChild.style.width=p+"%";return [w,b]}
-function mount(nodes){var f=$("funnel");f.textContent="";nodes.forEach(function(n){f.appendChild(n)});window.scrollTo(0,0)}
+function mount(nodes){var f=$("funnel");f.textContent="";nodes.forEach(function(n){f.appendChild(n)});window.scrollTo(0,0);try{parent.postMessage({vokusScroll:1},"*")}catch(e){}}
 function go(i){cur=i;render()}
 function h1(parts){var h=el("h1",{class:"q"});parts.forEach(function(p){if(p[0])h.appendChild(el("b",{text:p[1]}));else h.appendChild(document.createTextNode(p[1]))});return h}
 
@@ -193,7 +193,7 @@ function saveLead(){
  var rec={name:data.name,email:data.email,telefon:data.tel,zeitwunsch:data.zeit,ausbildung:data.ausbildung,erfahrung:data.erfahrung,modell:data.ziele.join(", "),utm_source:utm.s,utm_medium:utm.m,utm_campaign:utm.c,_subject:"Neue Vokus-Anfrage: "+data.name};
  return fetch("https://formspree.io/f/"+FORM_ID,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(rec)}).then(function(r){return r.ok}).catch(function(){return false});
 }
-document.addEventListener("click",function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute("data-go")){go(+t.getAttribute("data-go"))}});
+try{if(window.self!==window.top){document.documentElement.className="embed";var rep=function(){parent.postMessage({vokusHeight:Math.ceil(document.body.getBoundingClientRect().height)},"*")};new ResizeObserver(rep).observe(document.body);window.addEventListener("load",rep)}}catch(e){}document.addEventListener("click",function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute("data-go")){go(+t.getAttribute("data-go"))}});
 render();
 })();
 </script>
