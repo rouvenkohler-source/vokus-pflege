@@ -117,7 +117,7 @@ function shapes(){var w=el("div",{class:"shapes"});
  w.appendChild(sh("#ff9400",0,0,0,0));w.lastChild.style.cssText="background:#ff9400;right:20px;bottom:6px;width:56px;height:56px;transform:rotate(45deg)";
  w.appendChild(sh("#1c9e6a",0,0,0,0));w.lastChild.style.cssText="background:#1c9e6a;right:-14px;bottom:-14px;width:44px;height:44px;transform:rotate(45deg)";
  return w}
-function top(){var p=Math.round(cur/(steps.length-1)*100);var w=el("div",{class:"top"},[el("img",{class:"logo",src:"preview.webp",alt:"Vokus"}),el("div",{class:"step",text:cur>0&&cur<5?"Frage "+Math.min(cur,3)+" von 3":""})]);var b=el("div",{class:"bar"},[el("i")]);b.firstChild.style.width=p+"%";return [w,b]}
+function top(){var p=Math.round(cur/(steps.length-1)*100);var w=el("div",{class:"top"},[el("img",{class:"logo",src:"preview.webp",alt:"Vokus"}),el("div",{class:"step",text:cur>0&&cur<4?"Frage "+Math.min(cur,3)+" von 3":""})]);var b=el("div",{class:"bar"},[el("i")]);b.firstChild.style.width=p+"%";return [w,b]}
 function mount(nodes){var f=$("funnel");f.textContent="";nodes.forEach(function(n){f.appendChild(n)});window.scrollTo(0,0);try{parent.postMessage({vokusScroll:1},"*")}catch(e){}}
 function go(i){cur=i;render()}
 function h1(parts){var h=el("h1",{class:"q"});parts.forEach(function(p){if(p[0])h.appendChild(el("b",{text:p[1]}));else h.appendChild(document.createTextNode(p[1]))});return h}
@@ -134,14 +134,14 @@ function render(){
   hero.appendChild(shapes());
   n.push(hero);
  }
- if(cur===1){n.push(h1([[1,"Welche Ausbildung"],[0," hast du?"]]));["AGS / Pflegehelfer/in SRK","FaGe / FaBe","HF / FH"].forEach(function(t){var b=el("button",{class:"opt",text:t});b.onclick=function(){data.ausbildung=t;go(2)};n.push(b)})}
- if(cur===2){n.push(h1([[0,"Wie lange arbeitest du "],[1,"schon in der Pflege?"]]));["0.5 - 1 Jahr","1-3 Jahre","3-5 Jahre","über 5 Jahre"].forEach(function(t){var b=el("button",{class:"opt",text:t});b.onclick=function(){data.erfahrung=t;go(3)};n.push(b)})}
+ if(cur===1){n.push(h1([[1,"Welche Ausbildung"],[0," hast du?"]]));["AGS / Pflegehelfer/in SRK","FaGe / FaBe","HF / FH","Andere Ausbildung"].forEach(function(t){var b=el("button",{class:"opt",text:t});b.onclick=function(){data.ausbildung=t;go(2)};n.push(b)})}
+ if(cur===2){n.push(h1([[0,"Wie lange arbeitest du "],[1,"schon in der Pflege?"]]));["6 Monate bis 1 Jahr","1 bis 3 Jahre","3 bis 5 Jahre","über 5 Jahre"].forEach(function(t){var b=el("button",{class:"opt",text:t});b.onclick=function(){data.erfahrung=t;go(3)};n.push(b)})}
  if(cur===3){
   n.push(h1([[1,"Was passt"],[0," zu dir?"]]));n.push(el("div",{class:"hint",text:"Mehrfachauswahl möglich",style:"margin:-6px 0 14px"}));
   var go3=el("button",{class:"cta",text:"Fortfahren"});go3.disabled=data.ziele.length===0;
   ["Notfallpool (einzelne Dienste)","Temporär (Wochen bis Monate)","Festanstellung","Eine Kombination","Weiss ich noch nicht"].forEach(function(t){
    var b=el("button",{class:"opt"+(data.ziele.indexOf(t)>-1?" sel":""),text:t});
-   b.onclick=function(){var i=data.ziele.indexOf(t);if(i>-1)data.ziele.splice(i,1);else data.ziele.push(t);b.classList.toggle("sel");go3.disabled=data.ziele.length===0};
+   b.onclick=function(){var i=data.ziele.indexOf(t);if(i>-1)data.ziele.splice(i,1);else data.ziele.push(t);b.classList.toggle("sel");var W="Weiss ich noch nicht";if(t===W&&data.ziele.indexOf(W)>-1){data.ziele=[W];[].forEach.call(document.querySelectorAll("#funnel .opt"),function(x){if(x!==b){x.classList.remove("sel")}})}else if(t!==W&&data.ziele.indexOf(W)>-1){data.ziele.splice(data.ziele.indexOf(W),1);[].forEach.call(document.querySelectorAll("#funnel .opt"),function(x){if(x.textContent===W){x.classList.remove("sel")}})}go3.disabled=data.ziele.length===0};
    n.push(b)});
   go3.onclick=function(){go(4)};n.push(go3);
  }
@@ -174,14 +174,14 @@ function render(){
   n.push(el("div",{class:"sub",text:"Letzter Schritt",style:"margin-top:0"}));
   n.push(h1([[1,"Hast du deinen Lebenslauf"],[0," zur Hand?"]]));
   n.push(el("p",{text:"Mit Lebenslauf können wir dich schneller vermitteln. Schick ihn uns per E-Mail, wenn du magst. Das ist freiwillig."}));
-  n.push(el("a",{class:"cta",href:"mailto:rouven.kohler@vokus.ch?subject=Lebenslauf",text:"Lebenslauf per E-Mail senden"}));
+  n.push(el("a",{class:"cta",href:"mailto:rouven.kohler@vokus.ch?subject="+encodeURIComponent("Lebenslauf "+(data.name||"")),text:"Lebenslauf per E-Mail senden"}));
   n.push(el("div",{class:"hint",text:"rouven.kohler@vokus.ch",style:"margin-top:8px"}));
   var w=el("button",{class:"cta ghost",text:"Später, weiter"});w.onclick=function(){go(6)};n.push(w);
  }
  if(cur===6){
   n.push(el("div",{class:"big",text:"✓"}));
   n.push(h1([[1,"Danke,"],[0," das war's schon!"]]));
-  n.push(el("p",{text:"Wir haben deine Anfrage erhalten. Jemand aus unserem Team meldet sich bei dir und klärt mit dir, welches Modell zu dir passt. Bis bald!"}));
+  n.push(el("p",{text:"Wir haben deine Anfrage erhalten. Wir melden uns in der Regel innerhalb eines Arbeitstages telefonisch bei dir (von der Nummer 031 506 60 72) und klären mit dir, welches Modell zu dir passt. Bis bald!"}));
   n.push(el("a",{class:"cta",href:"https://www.vokus.ch",target:"_blank",rel:"noopener",text:"Mehr über Vokus"}));
   n.push(shapes());
  }
