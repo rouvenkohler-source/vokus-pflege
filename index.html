@@ -71,7 +71,7 @@ label.f{display:block;font-weight:600;margin:14px 0 5px;font-size:14px}
 .cta2{max-width:360px}
 </style>
 <div class="sec" style="margin-top:12px"><h2><b>Mensch</b> im Mittelpunkt.</h2>
-<p class="lead">Vokus ist eine Schweizer Personalvermittlung, die sich zu 100 % auf Pflege und Gesundheit konzentriert. Ob Notfallpool, temporäre Einsätze, Festanstellung oder Kaderstelle: Du entscheidest, was zu deinem Leben passt, und kannst später wechseln.</p>
+<p class="lead">Vokus ist eine Schweizer Personalvermittlung, die sich zu 100 % auf Pflege und Gesundheit konzentriert. Ob Notfallpool, temporäre Einsätze oder Festanstellung: Du entscheidest, was zu deinem Leben passt, und kannst später wechseln.</p>
 <button class="cta cta2" data-go="1">Jetzt Modell finden</button></div>
 <div class="sec"><h2><b>Das bietet dir</b> Vokus:</h2><p class="hint">Alles unter einem Dach. Du entscheidest, wie du arbeitest.</p>
 <div class="grid">
@@ -89,14 +89,14 @@ label.f{display:block;font-weight:600;margin:14px 0 5px;font-size:14px}
 <div class="sec"><h2><b>So läuft</b> es ab</h2>
 <ol class="steps">
 <li><div><b>Fragen beantworten</b><span>Dauert etwa eine Minute</span></div></li>
-<li><div><b>Wir melden uns.</b><span>Jemand aus unserem Team nimmt Kontakt mit dir auf</span></div></li>
-<li><div><b>Persönliches Gespräch</b><span>Wir lernen dich kennen und klären, was du suchst. Unterlagen einreichen.</span></div></li>
+<li><div><b>Wir melden uns</b><span>Jemand aus unserem Team nimmt Kontakt mit dir auf</span></div></li>
+<li><div><b>Persönliches Gespräch</b><span>Wir lernen dich kennen und klären, was du suchst. Unterlagen einreichen</span></div></li>
 <li><div><b>Passende Vorschläge</b><span>Einsätze oder Stellen, die zu dir passen</span></div></li>
 <li><div><b>Los geht's!</b><span>Im Notfallpool nimmst du Einsätze direkt in Vokus24 an</span></div></li>
 </ol></div>
 <div class="sec"><h2><b>Unsere</b> Standorte</h2><p class="lead">Zürich, Basel, Bern. Von hier aus vermitteln wir Pflegende an über 400 Gesundheitseinrichtungen in 16 Kantonen.</p></div>
 <div class="rate">⭐ 4.4 von über 150 Google-Bewertungen</div>
-<div class="sec"><h2><b>Finde deinen</b> Traumjob</h2><p class="lead">Notfallpool, temporär, fest oder Kader: Erzähl uns kurz, was du suchst. Wir melden uns bei dir.</p>
+<div class="sec"><h2><b>Finde deinen</b> Traumjob</h2><p class="lead">Notfallpool, temporär oder fest: Erzähl uns kurz, was du suchst. Wir melden uns bei dir.</p>
 <button class="cta cta2" data-go="1">Jetzt Modell finden</button></div>
 </div>
 
@@ -134,12 +134,12 @@ function render(){
   hero.appendChild(shapes());
   n.push(hero);
  }
- if(cur===1){n.push(h1([[1,"Welche Ausbildung"],[0," hast du?"]]));["AGS / Pflegehelfer/in SRK","FaGe / FaBe","HF / FH","Kader / Leitung"].forEach(function(t){var b=el("button",{class:"opt",text:t});b.onclick=function(){data.ausbildung=t;go(2)};n.push(b)})}
+ if(cur===1){n.push(h1([[1,"Welche Ausbildung"],[0," hast du?"]]));["AGS / Pflegehelfer/in SRK","FaGe / FaBe","HF / FH"].forEach(function(t){var b=el("button",{class:"opt",text:t});b.onclick=function(){data.ausbildung=t;go(2)};n.push(b)})}
  if(cur===2){n.push(h1([[0,"Wie lange arbeitest du "],[1,"schon in der Pflege?"]]));["0.5 - 1 Jahr","1-3 Jahre","3-5 Jahre","über 5 Jahre"].forEach(function(t){var b=el("button",{class:"opt",text:t});b.onclick=function(){data.erfahrung=t;go(3)};n.push(b)})}
  if(cur===3){
   n.push(h1([[1,"Was passt"],[0," zu dir?"]]));n.push(el("div",{class:"hint",text:"Mehrfachauswahl möglich",style:"margin:-6px 0 14px"}));
   var go3=el("button",{class:"cta",text:"Fortfahren"});go3.disabled=data.ziele.length===0;
-  ["Notfallpool (einzelne Dienste)","Temporär (Wochen bis Monate)","Festanstellung","Kaderstelle","Eine Kombination","Weiss ich noch nicht"].forEach(function(t){
+  ["Notfallpool (einzelne Dienste)","Temporär (Wochen bis Monate)","Festanstellung","Eine Kombination","Weiss ich noch nicht"].forEach(function(t){
    var b=el("button",{class:"opt"+(data.ziele.indexOf(t)>-1?" sel":""),text:t});
    b.onclick=function(){var i=data.ziele.indexOf(t);if(i>-1)data.ziele.splice(i,1);else data.ziele.push(t);b.classList.toggle("sel");go3.disabled=data.ziele.length===0};
    n.push(b)});
