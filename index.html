@@ -188,10 +188,10 @@ function render(){
  mount(n);
 }
 
-var FORM_ID="xwlbpkyz";
-function saveLead(){
+var FORM_ID="g73jzugfxhj";
+function fi(r){var p=String(r.telefon||"").replace(/\(0\)/g,"").replace(/[^\d+]/g,"");if(p.indexOf("00")===0){p="+"+p.slice(2)}else if(p.charAt(0)==="0"){p="+41"+p.slice(1)}var b=[{type:"sender",properties:{fullName:r.name,email:r.email,phone:p}}];["zeitwunsch","ausbildung","erfahrung","modell","utm_source","utm_medium","utm_campaign"].forEach(function(k){if(r[k]){b.push({type:"text",name:k,value:String(r[k])})}});return{blocks:b}}function saveLead(){
  var rec={name:data.name,email:data.email,telefon:data.tel,zeitwunsch:data.zeit,ausbildung:data.ausbildung,erfahrung:data.erfahrung,modell:data.ziele.join(", "),utm_source:utm.s,utm_medium:utm.m,utm_campaign:utm.c,_subject:"Neue Vokus-Anfrage: "+data.name};
- return fetch("https://formspree.io/f/"+FORM_ID,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(rec)}).then(function(r){return r.ok}).catch(function(){return false});
+ return fetch("https://forminit.com/f/"+FORM_ID,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(fi(rec))}).then(function(r){return r.json()}).then(function(j){return !!(j&&j.success===true)}).catch(function(){return false});
 }
 try{if(window.self!==window.top){document.documentElement.className="embed";var rep=function(){parent.postMessage({vokusHeight:Math.ceil(document.body.getBoundingClientRect().height)},"*")};new ResizeObserver(rep).observe(document.body);window.addEventListener("load",rep)}}catch(e){}document.addEventListener("click",function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute("data-go")){go(+t.getAttribute("data-go"))}});
 render();
