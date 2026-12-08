@@ -156,7 +156,7 @@ function render(){
   var err=el("div",{class:"err"});
   var send=el("button",{class:"cta",text:"Anfrage senden"});
   [["Name",f1],["E-Mail",f2],["Telefon",f3],["Zeitwunsch",f4]].forEach(function(p){n.push(el("label",{class:"f",text:p[0]}));n.push(p[1])});
-  n.push(el("label",{class:"chk"},[cb,el("span",{},[document.createTextNode("Ich habe die "),el("a",{href:"https://www.vokus.ch/datenschutz",target:"_blank",rel:"noopener",text:"Datenschutzerklärung"}),document.createTextNode(" gelesen und akzeptiere sie.")])]));
+  n.push(el("label",{class:"chk"},[cb,el("span",{},[document.createTextNode("Ich willige ein, dass meine Personendaten innerhalb der Gesellschaften der Vokus zum Zwecke des Personalverleihs und/oder der Personalvermittlung gespeichert, bearbeitet oder übermittelt werden dürfen. Details in der "),el("a",{href:"https://www.vokus.ch/datenschutz",target:"_blank",rel:"noopener",text:"Datenschutzerklärung"}),document.createTextNode(".")])]));
   n.push(err);n.push(send);
   n.push(el("div",{class:"hint",text:"Deine Daten verwenden wir nur für deine Anfrage.",style:"margin-top:10px"}));
   send.onclick=function(){
@@ -165,7 +165,7 @@ function render(){
    if(data.name.length<3||data.name.indexOf(" ")<0){err.textContent="Bitte gib deinen vollständigen Namen an.";return}
    if(!/^[^\s@,;:]+@[^\s@,;:]+\.[A-Za-z]{2,}$/.test(data.email)){err.textContent="Bitte gib eine gültige E-Mailadresse an.";return}
    if(!/^(0|\+41|0041)[1-9]\d{8}$/.test(data.tel.replace(/\(0\)/,"").replace(/[\s\-\/().]/g,""))){err.textContent="Bitte gib eine gültige Schweizer Telefonnummer an, z. B. 079 123 45 67.";return}
-   if(!data.datenschutz){err.textContent="Bitte akzeptiere die Datenschutzerklärung.";return}
+   if(!data.datenschutz){err.textContent="Bitte bestätige die Einwilligung.";return}
    err.textContent="";send.disabled=true;send.textContent="Wird gesendet …";
    saveLead().then(function(ok){if(ok){go(5)}else{send.disabled=false;send.textContent="Anfrage senden";err.textContent="Das Senden hat nicht geklappt. Bitte versuche es erneut."}});
   };
